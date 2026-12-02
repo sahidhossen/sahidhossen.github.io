@@ -1280,22 +1280,22 @@ window.SAHID = {
 
 // Answer for "What is he best at?"
 window.SAHID.bestAt = {
-  receipt: 'found · Go backends · end-to-end product delivery · distributed systems',
-  intro: 'His real strength is building products end to end. He designs the backend in Go, builds the React frontend that uses it, and makes sure the whole thing holds up in production.',
+  receipt: 'found · Go backends · distributed systems · end-to-end delivery',
+  intro: 'His real strength is backend engineering: designing Go services and APIs, connecting them into reliable distributed systems, and taking them all the way to production.',
   card: {
-    name: 'Building products end to end',
+    name: 'Backend systems, end to end',
     level: 'Core strength',
     badge: 'Core strength · 10+ years',
-    say: 'Sahid is at his best when a feature has to work across the whole stack. He designs clean APIs in Go or Node.js, builds the React and TypeScript interface on top, and connects them so data behaves the same on every page. Then he ships it, runs the A/B test, and reads the results with product. Under the hood he thinks in distributed systems (events, queues, failure modes), and he’s at home in Kubernetes and the cloud too, so he can take a feature all the way to production himself.',
-    can: ['API design in Go and Node.js', 'Features from backend to UI', 'Reusable frontend components', 'Event-driven, distributed backends', 'Performance: queries, latency, load times', 'Turning product questions into experiments'],
+    say: 'Sahid is at his best designing the backend a product runs on. He builds clean APIs in Go and Node.js, models the data in PostgreSQL, and connects services with events and queues so they stay reliable under real traffic. He profiles and tunes until latency drops, and he’s at home in Kubernetes and the cloud too, so he can take a service all the way to production himself. When a feature needs a UI, he can build that part as well.',
+    can: ['API design in Go and Node.js', 'Event-driven microservices', 'Data modeling and query performance', 'Messaging with Kafka, RabbitMQ and Service Bus', 'Latency and cost optimization', 'Kubernetes controllers and cloud delivery'],
     proof: [
-      ['Refurbed', 'Go APIs and the matching storefront features, with A/B tests run end to end.'],
-      ['home24', 'Features across Go, PostgreSQL, React and TypeScript, built on event-driven services.'],
-      ['AERQ', 'Go microservices with React frontends, plus a TypeScript SDK that cut partner integration time by about 40%.'],
-      ['Momos', 'A reusable React component library that made frontend work about 30% faster.'],
+      ['Refurbed', 'Go REST APIs for the core storefront; led the refactor of search and category APIs into shared Go packages, about 30% less code.'],
+      ['home24', 'Event-driven Go microservices on Azure Service Bus with PostgreSQL; designed a multi-portal platform with its own auth and role-based access per portal.'],
+      ['AERQ', 'Go microservices for in-flight entertainment systems, plus a custom Kubernetes controller that cut test environment setup by 80%.'],
+      ['Momos', 'Node.js services on AWS Lambda and PostgreSQL with scheduled data imports, cutting operating costs by 25%; a schema redesign made queries about 60% faster.'],
       ['oss://hafen', 'For fun: a Kubernetes operator that serves open LLMs, from design to Helm chart to docs.'],
       ['oss://strictgen', 'For fun: one JSON Schema in, Rust, Go and TypeScript decoders out that agree on every input.']
     ],
-    related: ['Go', 'React', 'Microservices']
+    related: ['Go', 'Microservices', 'PostgreSQL']
   }
 };

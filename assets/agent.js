@@ -146,7 +146,7 @@
       return { tool: null, seq: [
         { kind: 'think', text: 'reading server manifest' },
         { kind: 'call', text: 'sahid.whoami({})' },
-        { kind: 'result', text: '{\n  "name":     "Sahid Hossen",\n  "role":     "Senior Software Engineer",\n  "years":    "10+",\n  "based_in": "Hamburg, Germany",\n  "domains":  ["aviation", "e-commerce"],\n  "skills":   ' + D.skills.length + '\n}' },
+        { kind: 'result', text: '{\n  "name":     "Sahid Hossen",\n  "role":     "Senior Software Engineer",\n  "years":    "10+",\n  "based_in": "Hamburg, Germany",\n  "domains":  ["aviation", "e-commerce", "SaaS"],\n  "skills":   ' + D.skills.length + '\n}' },
         { kind: 'agent', text: 'Sahid is a senior software engineer with over ten years of building products end to end: Go and Node.js services, React frontends, and the Kubernetes platform underneath. Ask me about any technology and I’ll explain how he has used it.' }
       ] };
     }
