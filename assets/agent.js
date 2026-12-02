@@ -303,7 +303,7 @@
   });
 
   var $sugg = document.getElementById('suggestions');
-  ['Does he have experience in PostgreSQL?', 'How long has he used Go?', 'Kafka and Redis?', 'Does he know Rust?', 'What is he best at?']
+  ['How long has he used Go?', 'Kafka and Redis?', 'Does he know Rust?', 'What is he best at?']
     .forEach(function (q) { $sugg.appendChild(askButton(q, q)); });
 
   document.getElementById('hint').textContent =
