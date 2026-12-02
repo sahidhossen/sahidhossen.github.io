@@ -1,11 +1,72 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-	<title> Sahid Hossen </title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahid Hossen · Senior Software Engineer</title>
+<meta name="description" content="Sahid Hossen, senior software engineer in Hamburg. 10+ years shipping with Go, Node.js and React. Ask the agent about any skill.">
+<meta property="og:title" content="Sahid Hossen · Senior Software Engineer">
+<meta property="og:description" content="Clean APIs, distributed systems and features that make a real difference. Ask the agent about any skill.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sahidhossen.github.io/">
+<meta name="theme-color" content="#08090B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308090B'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23C8F560' text-anchor='middle'%3Es.%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.6.0/p5.js"></script>
-<script src="Physics.js"></script>
-<script src="sketch.js"></script>
+<div class="page">
+
+  <aside class="side">
+    <div class="intro">
+      <p class="status"><span class="dot" aria-hidden="true"></span>mcp server · connected · hamburg, de</p>
+      <h1>Sahid Hossen</h1>
+      <p class="bio">Senior software engineer who loves clean APIs, distributed systems and features that make a real difference. 10+ years shipping with Go, Node.js and React, and still building for fun on weekends. Ask away.</p>
+    </div>
+
+    <section aria-labelledby="tools-h">
+      <h2 id="tools-h" class="label">TOOLS/LIST · <span id="tool-count"></span></h2>
+      <div id="tools" class="tools"></div>
+    </section>
+
+    <section aria-labelledby="res-h">
+      <h2 id="res-h" class="label">RESOURCES · SIDE PROJECTS</h2>
+      <a class="resource" href="https://github.com/sahidhossen/hafen"><span>oss://hafen</span><span class="muted">LLM serving on K8s ↗</span></a>
+      <a class="resource" href="https://github.com/sahidhossen/strictgen"><span>oss://strictgen</span><span class="muted">one schema, 3 languages ↗</span></a>
+    </section>
+
+    <nav class="links" aria-label="Elsewhere">
+      <a href="https://github.com/sahidhossen">github</a>
+      <a href="https://linkedin.com/in/sahidhossen">linkedin</a>
+      <a href="https://x.com/_sahidhossen">x</a>
+      <a href="mailto:sahidhossenbd@gmail.com">email</a>
+    </nav>
+  </aside>
+
+  <main class="session">
+    <div class="session-bar">
+      <span>session · claude ⇄ sahid.mcp</span>
+      <span id="meter"></span>
+    </div>
+
+    <div id="log" class="log" aria-live="polite"></div>
+
+    <div class="composer">
+      <div id="suggestions" class="suggestions"></div>
+      <form id="ask-form" class="ask" autocomplete="off">
+        <label for="ask" class="sr-only">Ask about Sahid’s skills</label>
+        <input id="ask" type="text" placeholder="Ask about any tech… e.g. does he have experience with PostgreSQL?">
+        <button type="submit">Send</button>
+      </form>
+      <p id="hint" class="hint"></p>
+    </div>
+  </main>
+
+</div>
+<noscript><p class="noscript">This page runs a small agent in your browser. Enable JavaScript, or find Sahid on <a href="https://linkedin.com/in/sahidhossen">LinkedIn</a>.</p></noscript>
+<script src="assets/skills.js"></script>
+<script src="assets/agent.js"></script>
 </body>
 </html>
