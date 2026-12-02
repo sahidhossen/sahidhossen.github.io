@@ -97,12 +97,12 @@ h1 { margin: 0; font-size: 46px; line-height: 1; font-weight: 700; letter-spacin
   margin: 0; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--code);
   font-family: var(--mono); font-size: 13px; line-height: 1.65; color: var(--muted); white-space: pre-wrap; overflow-x: auto;
 }
-.msg-agent { margin: 0; max-width: 640px; }
+.msg-agent { margin: 0; }
 .cursor { display: inline-block; width: 9px; height: 18px; background: var(--accent); animation: blink 1s steps(1) infinite; }
 
 /* answer card */
 .card {
-  max-width: 700px; padding: 20px 22px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--card);
+  padding: 20px 22px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--card);
   display: flex; flex-direction: column; gap: 16px;
 }
 .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
