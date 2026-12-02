@@ -24,10 +24,29 @@
     var pattern = alias.indexOf('\\') !== -1 ? alias : escapeRe(alias);
     return new RegExp('(^|[^a-z0-9])' + pattern + '([^a-z0-9]|$)').test(text);
   }
+  // Where an alias appears in the text, as [start, end), or null.
+  function span(text, alias) {
+    var pattern = alias.indexOf('\\') !== -1 ? alias : escapeRe(alias);
+    var m = new RegExp('(^|[^a-z0-9])(' + pattern + ')(?=[^a-z0-9]|$)').exec(text);
+    return m ? [m.index + m[1].length, m.index + m[1].length + m[2].length] : null;
+  }
+  // Items whose aliases appear in the text. A match that sits inside a longer
+  // match is dropped, so "node.js" finds Node.js but not JavaScript ("js").
   function findAll(list, text) {
-    return list.filter(function (item) {
-      return item.aliases.some(function (a) { return has(text, a); });
+    var hits = [];
+    list.forEach(function (item) {
+      var best = null;
+      item.aliases.forEach(function (a) {
+        var s = span(text, a);
+        if (s && (!best || s[1] - s[0] > best[1] - best[0])) best = s;
+      });
+      if (best) hits.push({ item: item, s: best });
     });
+    return hits.filter(function (h) {
+      return !hits.some(function (o) {
+        return o !== h && o.s[0] <= h.s[0] && o.s[1] >= h.s[1] && (o.s[1] - o.s[0]) > (h.s[1] - h.s[0]);
+      });
+    }).map(function (h) { return h.item; });
   }
   function findTool(text) {
     var names = Object.keys(D.tools);
@@ -48,7 +67,8 @@
       name: skill.name,
       badge: skill.badge || (skill.level + (y ? ' · ' + yearsLabel(y) : '')),
       say: skill.say,
-      can: skill.can,
+      approach: skill.approach || [],
+      team: compact ? '' : (skill.team || ''),
       proof: skill.proof,
       related: compact ? [] : skill.related,
       receipt: 'found · ' + skill.level.toLowerCase() +
@@ -95,9 +115,16 @@
       });
       if (multi) {
         seq.push({ kind: 'agent', text: 'Yes to ' + (known.length === 2 ? 'both' : 'all ' + known.length) + '. Here’s how each one shows up in his work:' });
-      } else if (askYears && known.length === 1 && known[0].since) {
-        var y = years(known[0]);
-        seq.push({ kind: 'agent', text: 'He has used ' + known[0].name + ' since ' + known[0].since + ', so ' + yearsLabel(y) + ' in real work. Here’s what that looks like:' });
+      } else if (known.length === 1) {
+        var one = known[0];
+        var intro = one.intro || '';
+        // A "how long" question on a skill whose intro doesn't mention the year gets the year up front.
+        if (askYears && one.since && intro.indexOf(String(one.since)) === -1) {
+          var rest = intro.replace(/^Yes[,.]\s*/, '');
+          rest = rest.charAt(0).toUpperCase() + rest.slice(1);
+          intro = 'Since ' + one.since + ', so ' + yearsLabel(years(one)) + '. ' + rest;
+        }
+        if (intro) seq.push({ kind: 'agent', text: intro.trim() });
       }
       known.forEach(function (s) { seq.push(card(s, multi)); });
       unknown.forEach(function (u) { seq.push({ kind: 'agent', text: u.say }); });
@@ -207,19 +234,19 @@
     add(root);
     await stream(say, c.say, id);
 
-    if (c.can.length) {
+    if (c.approach.length) {
       await sleep(280); if (id !== runId) return;
-      var can = el('div', 'card-section');
-      can.appendChild(el('p', 'card-label', 'WHAT HE CAN DO'));
+      var approach = el('div', 'card-section');
+      approach.appendChild(el('p', 'card-label', 'HOW HE APPROACHES IT'));
       var chips = el('div', 'chips');
-      c.can.forEach(function (x) { chips.appendChild(el('span', 'chip', x)); });
-      can.appendChild(chips);
-      root.appendChild(can); scroll();
+      c.approach.forEach(function (x) { chips.appendChild(el('span', 'chip', x)); });
+      approach.appendChild(chips);
+      root.appendChild(approach); scroll();
     }
     if (c.proof.length) {
       await sleep(320); if (id !== runId) return;
       var proof = el('div', 'card-section');
-      proof.appendChild(el('p', 'card-label', 'WHERE IT SHOWS UP'));
+      proof.appendChild(el('p', 'card-label', 'WHAT THAT LOOKED LIKE'));
       c.proof.forEach(function (p) {
         var row = el('div', 'proof');
         row.appendChild(el('span', 'where', p[0]));
@@ -227,6 +254,13 @@
         proof.appendChild(row);
       });
       root.appendChild(proof); scroll();
+    }
+    if (c.team) {
+      await sleep(320); if (id !== runId) return;
+      var team = el('div', 'card-section team');
+      team.appendChild(el('p', 'card-label', 'FOR YOUR TEAM'));
+      team.appendChild(el('p', 'team-line', c.team));
+      root.appendChild(team); scroll();
     }
     if (c.related.length) {
       await sleep(320); if (id !== runId) return;

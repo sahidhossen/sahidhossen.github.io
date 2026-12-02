@@ -1,10 +1,18 @@
 // Skill graph for the agent on the home page.
-// Written from Sahid’s CV. `since` is the first year a skill shows up in his work.
-// Edit freely: every answer the agent gives comes from this file.
+// Written from Sahid’s CV. Every answer the agent gives comes from this file.
+//
+// Each skill:
+//   since     first year it shows up in his work (drives the "N+ years" badge)
+//   intro     optional line the agent says before the card, for single-skill questions
+//   say       the explanation on the card
+//   approach  "How he approaches it" chips
+//   proof     "What that looked like": [where, story] pairs
+//   team      "For your team" closing line
+//   related   "Ask next" buttons
 
 window.SAHID = {
-  "now": 2026,
-  "tools": {
+  now: 2026,
+  tools: {
     "build_api": {
       "desc": "Backend services and APIs",
       "keys": [
@@ -97,7 +105,7 @@ window.SAHID = {
       "say": "Both are things he wished existed at work, so he built them on weekends."
     }
   },
-  "skills": [
+  skills: [
     {
       "name": "Go",
       "tool": "build_api",
@@ -109,36 +117,38 @@ window.SAHID = {
         "gin",
         "echo"
       ],
-      "say": "Go has been his main backend language across his last three companies, used side by side with Node.js. He uses it for everything from REST APIs to Kubernetes controllers, and cares about the parts that keep services healthy over time: clear package boundaries, profiling under load, and code that stays easy to change.",
-      "can": [
-        "REST and gRPC APIs",
-        "Concurrency and profiling",
-        "Shared packages and large refactors",
-        "Kubernetes controllers",
-        "Unit and integration tests"
+      "intro": "Since 2022, and it has become the language he thinks in for backend work. Three companies in a row have run his Go in production.",
+      "say": "What stands out isn’t just that he writes Go, it’s how. He treats a Go codebase as something a whole team has to live with: small, clear packages, shared code pulled out once instead of copied five times, and a profiler open before anyone guesses at performance. He’s comfortable at both ends of the language, from plain HTTP handlers to the concurrency-heavy code behind Kubernetes controllers. He also knows when Go is the right tool and when a Node.js service would ship faster.",
+      "approach": [
+        "Simple over clever",
+        "Measure, then optimize",
+        "Refactor toward shared packages",
+        "APIs designed for the people calling them",
+        "Tests where services meet"
       ],
       "proof": [
         [
           "Refurbed",
-          "Led the refactor of the core search and category APIs into shared Go packages, about 30% less code."
+          "He consolidated the core search and category APIs into shared Go packages. About 30% less code, and changes now land in one place."
         ],
         [
           "home24",
-          "Event-driven Go services on Azure; cut API latency by profiling and tuning them."
+          "To bring API latency down, he profiled the Go services and fixed what the numbers showed: SQL tuning, plus Redis caching where it actually mattered."
         ],
         [
           "AERQ",
-          "Wrote a custom Kubernetes controller in Go that cut test environment setup by 80%."
+          "Testing depended on physical hardware and slow setups. He wrote a Kubernetes controller in Go that created test environments automatically, cutting setup time by 80%."
         ],
         [
           "oss://hafen",
-          "A complete LLM-serving operator, written in Go."
+          "On weekends, a full operator in Go, from reconcile loops to canary analysis. The kind of project you only finish if you enjoy the language."
         ]
       ],
+      "team": "Someone who can own a Go service from design to production, and leave the codebase easier to work in than he found it.",
       "related": [
         "Node.js",
-        "Kubernetes",
-        "PostgreSQL"
+        "Microservices",
+        "Kubernetes"
       ]
     },
     {
@@ -154,32 +164,33 @@ window.SAHID = {
         "nestjs",
         "nest.js"
       ],
-      "say": "Yes, Node.js runs through almost his entire career, over ten years in production. Recently Go has taken the lead, but he still builds with Node.js side by side, so he can pick the right runtime per service instead of forcing one everywhere.",
-      "can": [
-        "Express and NestJS APIs",
-        "Serverless on AWS Lambda",
-        "Scheduled data imports",
-        "Real-time WebSockets",
-        "Mixed Go + Node.js systems"
+      "intro": "Yes. Go leads today, but Node.js never left: it has been part of every role since 2015.",
+      "say": "Node.js is the thread through his whole career, which gives him something many Go engineers don’t have: a decade of instinct for the JavaScript ecosystem. He has used it for nearly every kind of backend work: APIs, serverless functions, scheduled data jobs and real-time features. Today he treats Go and Node.js as two tools, not two camps. He picks Go for core services where performance and strict typing matter most, and Node.js where speed of delivery and shared TypeScript win.",
+      "approach": [
+        "The right runtime for each service",
+        "Serverless when it saves money",
+        "TypeScript end to end",
+        "Real-time features built with care"
       ],
       "proof": [
         [
-          "AERQ, home24, Refurbed",
-          "Node.js services alongside Go in his last three companies."
-        ],
-        [
           "Momos",
-          "Node.js services on AWS Lambda and PostgreSQL, including scheduled Foodpanda and Grab imports; operating costs down 25%."
+          "He moved scheduled Foodpanda and Grab data imports onto Node.js on AWS Lambda. Operating costs dropped 25%, with nothing left running between jobs."
         ],
         [
           "JoomShaper",
-          "Node.js and MySQL backend for a SaaS platform."
+          "He led the team building a SaaS platform’s Node.js and MySQL backend, owning milestones and delivery, not just tickets."
+        ],
+        [
+          "AERQ, home24, Refurbed",
+          "Node.js services next to Go, used wherever they were the better fit."
         ],
         [
           "Oceanize",
-          "APIs behind websites, dashboards and mobile apps."
+          "Where it started: APIs behind client websites, dashboards and mobile apps."
         ]
       ],
+      "team": "A Go engineer who won’t force Go everywhere, and who can work in an existing Node.js codebase from day one.",
       "related": [
         "Go",
         "TypeScript",
@@ -195,27 +206,29 @@ window.SAHID = {
         "typescript",
         "ts"
       ],
-      "say": "He writes TypeScript on both sides of the stack, and he has designed public APIs with it. That is a different skill from just using it: a developer-facing SDK has to be typed so that other people can’t misuse it.",
-      "can": [
-        "Typed SDK and API design",
-        "React frontends",
-        "Node.js services",
-        "Types shared across front and back"
+      "intro": "Yes, on both sides of the stack, and at the level where other developers depend on his types.",
+      "say": "Most engineers use TypeScript; fewer design with it. He has built a public SDK that outside developers integrate against, which means treating types as an interface: what should be impossible to get wrong, and what a caller sees when something is wrong. He brings the same mindset to Node.js services and React frontends, where shared types keep both sides honest.",
+      "approach": [
+        "Types as the contract",
+        "Make misuse hard",
+        "Shared types across front and back",
+        "Strict over permissive"
       ],
       "proof": [
         [
           "AERQ",
-          "Built and maintained a TypeScript SDK for third-party developers, cutting their integration time by about 40%."
+          "He built and maintained a TypeScript SDK for third-party app developers. Their integration time dropped by about 40%."
         ],
         [
           "Refurbed",
-          "Storefront features wired to Go APIs."
+          "TypeScript frontends wired to Go APIs, with data handled the same way on every page."
         ],
         [
           "oss://strictgen",
-          "Generates strict TypeScript decoders from a JSON Schema."
+          "For fun: a generator whose whole point is that TypeScript, Go and Rust agree on every input. Strict typing, taken seriously."
         ]
       ],
+      "team": "Someone who can design APIs and SDKs that other developers enjoy using.",
       "related": [
         "React",
         "Node.js",
@@ -233,18 +246,24 @@ window.SAHID = {
         "ecmascript",
         "webpack"
       ],
-      "say": "JavaScript runs through his whole career, from 2015 client projects to today’s React frontends. He knows the tooling underneath too, which is where real performance wins usually hide.",
-      "can": [
-        "Modern JS and tooling",
-        "Bundle and load-time optimization",
-        "Browser and Node runtimes"
+      "intro": "Every year since 2015. It’s the language underneath most of his career.",
+      "say": "JavaScript is the foundation his frontend and Node.js work sits on. Ten years in, the interesting part isn’t the syntax, it’s the runtime and tooling knowledge: why a bundle is slow, how the event loop behaves under load, and where the real performance wins hide.",
+      "approach": [
+        "Understand the runtime",
+        "Fix load time at the build",
+        "Typed where it counts"
       ],
       "proof": [
         [
           "JoomShaper",
-          "Cut load times by 40% with Webpack optimizations."
+          "He cut load times by 40% by reworking the Webpack build, a win that came from understanding the tooling rather than the framework."
+        ],
+        [
+          "Oceanize",
+          "Where it started: JavaScript on both client and server for client projects."
         ]
       ],
+      "team": "Deep fundamentals that make him effective in any JavaScript codebase, old or new.",
       "related": [
         "TypeScript",
         "React",
@@ -261,28 +280,29 @@ window.SAHID = {
         "reactjs",
         "react.js"
       ],
-      "say": "React has been his frontend of choice for years, across five companies in a row. His focus is reusable components and consistent data handling, so features ship faster and every page behaves the same way.",
-      "can": [
-        "Reusable component libraries",
-        "State management with Redux",
-        "API integration",
-        "A/B-tested UI changes",
-        "Load-time performance"
+      "intro": "Yes, React at five companies in a row, mostly as the place where his APIs meet users.",
+      "say": "He uses React the way a backend-minded engineer should: components that are reusable, data that flows predictably, and pages that behave the same way everywhere. That discipline pays off in speed. Once the building blocks are right, new features become assembly rather than reinvention.",
+      "approach": [
+        "Reusable building blocks",
+        "Predictable data flow",
+        "API and UI designed together",
+        "Performance from the start"
       ],
       "proof": [
         [
           "Momos",
-          "Built a component library that made frontend work about 30% faster."
+          "He built a reusable component library that made frontend development about 30% faster."
         ],
         [
           "JoomShaper",
-          "React frontend for a SaaS product; load times down 40%."
+          "React frontend for a SaaS product, with load times down 40% after build optimizations."
         ],
         [
           "Refurbed",
-          "Reusable storefront components connected to backend APIs."
+          "Storefront components connected to Go APIs, with consistent data handling across pages."
         ]
       ],
+      "team": "Someone who can ship the UI for his own APIs without handing it off.",
       "related": [
         "TypeScript",
         "Next.js",
@@ -297,12 +317,13 @@ window.SAHID = {
         "nextjs",
         "next.js"
       ],
-      "say": "Next.js is part of his frontend toolkit alongside React and TypeScript, for when a page needs server rendering or routing out of the box.",
-      "can": [
-        "Server-rendered React",
+      "say": "Next.js is part of his React toolkit for pages that need server rendering, routing or a fast first load out of the box. He reaches for it when search visibility and initial load time matter.",
+      "approach": [
+        "Server rendering where it helps",
         "Routing and data fetching"
       ],
       "proof": [],
+      "team": "Comfortable on modern React stacks, not just client-side apps.",
       "related": [
         "React",
         "TypeScript"
@@ -315,17 +336,19 @@ window.SAHID = {
       "aliases": [
         "redux"
       ],
-      "say": "He has used Redux for years on complex React apps, and even published a multi-store Redux experiment on GitHub to push its limits.",
-      "can": [
-        "Predictable app state",
+      "say": "He has used Redux on large React apps for years, and explored its edges too, publishing a multi-store experiment on GitHub. That makes him good at the real question: how much global state an app actually needs.",
+      "approach": [
+        "Keep global state small",
+        "Predictable updates",
         "Store design for large apps"
       ],
       "proof": [
         [
           "GitHub",
-          "redux-multistore: multiple Redux stores in one app."
+          "redux-multistore: an experiment with multiple Redux stores in one app."
         ]
       ],
+      "team": "State management that stays maintainable as an app grows.",
       "related": [
         "React",
         "TypeScript"
@@ -347,22 +370,24 @@ window.SAHID = {
         "feature flag",
         "feature flags"
       ],
-      "say": "He runs experiments end to end, which is rarer than it sounds: backend setup, the UI change, and reading the results with product afterwards. He also improves the tooling when it gets in the way.",
-      "can": [
-        "Experiment setup end to end",
-        "Feature flags",
-        "Reading results with product"
+      "intro": "Yes, end to end, from the backend flag to the results review.",
+      "say": "Plenty of engineers can add a feature flag. He runs the whole loop: he sets up the experiment in the backend, ships the UI change, and sits down with product to read the results. When the tooling got in the way, he improved the tooling instead of working around it.",
+      "approach": [
+        "Own the full experiment loop",
+        "Decisions from data",
+        "Fix the tooling, not just the test"
       ],
       "proof": [
         [
           "Refurbed",
-          "A steady stream of A/B tests from backend to UI, reviewed with product."
+          "A steady stream of A/B tests, each taken from backend setup to UI change to a results review with product."
         ],
         [
           "Refurbed",
-          "Pushed for JSON config support in GrowthBook so teams could set up experiments more flexibly."
+          "He pushed for JSON config support in GrowthBook so teams could set up experiments more flexibly."
         ]
       ],
+      "team": "An engineer who connects code to business outcomes, not just tickets.",
       "related": [
         "React",
         "Go"
@@ -377,18 +402,18 @@ window.SAHID = {
         "protobuf",
         "protocol buffers"
       ],
-      "say": "He uses gRPC with Protocol Buffers for service-to-service calls, typically with Go services behind a REST gateway for public clients.",
-      "can": [
-        "Protobuf contracts",
-        "Go gRPC services",
-        "REST gateways"
+      "say": "He uses gRPC where services talk to each other and contracts matter: Protocol Buffers as the source of truth, Go services behind them, and a REST gateway for clients that need plain HTTP.",
+      "approach": [
+        "Contracts first",
+        "gRPC inside, REST at the edge"
       ],
       "proof": [
         [
           "GitHub",
-          "grpc-mvp-apps: Go microservices over gRPC with an API gateway."
+          "grpc-mvp-apps: Go microservices over gRPC behind an API gateway, tested with race detection and coverage reports."
         ]
       ],
+      "team": "The right protocol for each boundary.",
       "related": [
         "Go",
         "Microservices"
@@ -402,12 +427,13 @@ window.SAHID = {
         "graphql",
         "apollo"
       ],
-      "say": "GraphQL sits in his API toolkit next to REST and gRPC; he picks whichever fits the client, rather than one for everything.",
-      "can": [
-        "Schema design",
-        "Resolvers in Node.js"
+      "say": "GraphQL sits in his API toolkit next to REST and gRPC. He picks it when clients need flexible queries over a rich data model, and sticks with REST when they don’t.",
+      "approach": [
+        "The right API style per client",
+        "Schema-first design"
       ],
       "proof": [],
+      "team": "Pragmatic API choices instead of one style for everything.",
       "related": [
         "Node.js",
         "React"
@@ -425,22 +451,24 @@ window.SAHID = {
         "realtime",
         "real time"
       ],
-      "say": "He has shipped real-time features in production more than once, so he knows the hard parts: connection lifecycles, fan-out, and keeping live data consistent.",
-      "can": [
-        "Real-time services",
-        "Live data updates",
-        "Event-driven fan-out"
+      "intro": "Yes, in production, more than once.",
+      "say": "Real-time features look simple in a demo and get hard in production: dropped connections, reconnects, fan-out to many clients, and keeping live data consistent with the database. He has shipped them in two very different products, so he knows where those problems hide.",
+      "approach": [
+        "Plan for reconnects",
+        "Events as the source of updates",
+        "Consistency over cleverness"
       ],
       "proof": [
         [
           "AERQ",
-          "Real-time WebSocket services and event-driven flows for in-flight systems."
+          "Real-time WebSocket services and event-driven flows for in-flight entertainment systems."
         ],
         [
           "Momos",
-          "WebSocket features for live data updates."
+          "Live data updates pushed to users over WebSockets."
         ]
       ],
+      "team": "Real-time features that survive real users.",
       "related": [
         "Kafka",
         "Node.js"
@@ -462,27 +490,29 @@ window.SAHID = {
         "system design",
         "architecture"
       ],
-      "say": "Distributed systems are the thread through his last three companies. He draws service boundaries around the domain, connects services with events, and plans for retries and partial failure from day one instead of after the first incident.",
-      "can": [
-        "Domain-driven service boundaries",
-        "Event-driven messaging",
-        "Async reliability patterns",
-        "Auth and RBAC across services"
+      "intro": "Yes, it’s the thread through his last three companies.",
+      "say": "He designs services the way they will actually be run: boundaries drawn around the business domain, communication through events where it makes sense, and retries and partial failure planned from day one rather than after the first incident. He’s just as comfortable with the less glamorous parts, like authentication and access control that work across many services.",
+      "approach": [
+        "Boundaries follow the domain",
+        "Events over tight coupling",
+        "Design for partial failure",
+        "Security across services"
       ],
       "proof": [
         [
           "Refurbed",
-          "Go services behind the core storefront, with search and category APIs refactored into shared packages."
+          "Go services behind the core storefront, with shared packages so related services stay consistent."
         ],
         [
           "home24",
-          "Event-driven microservices on Azure Service Bus; a multi-portal platform with independent auth and role-based access per portal."
+          "Event-driven microservices on Azure Service Bus, plus a multi-portal platform where each portal has its own authentication and role-based access."
         ],
         [
           "AERQ",
-          "Go microservices with Kafka, RabbitMQ and WebSockets."
+          "Go microservices for in-flight entertainment systems, connected with Kafka, RabbitMQ and WebSockets."
         ]
       ],
+      "team": "An engineer who can design a distributed system, not just add another service to one.",
       "related": [
         "Kafka",
         "Kubernetes",
@@ -499,32 +529,33 @@ window.SAHID = {
         "postgresql",
         "psql"
       ],
-      "say": "Yes, PostgreSQL is one of his strongest data skills, used in production at four companies over five years. He goes well past CRUD: designing schemas that fit the domain, reading query plans, tuning indexes and slow queries, and shipping migrations safely.",
-      "can": [
-        "Schema design",
-        "Query optimization with EXPLAIN",
-        "Indexing strategy",
-        "Safe automated migrations",
-        "Caching in front of hot queries"
+      "intro": "Yes, it’s his go-to database, used in production at four companies.",
+      "say": "He works with PostgreSQL well past CRUD. He designs schemas around how data is actually read, reads query plans before adding indexes, and treats migrations as part of the deploy rather than a risky manual step. When an API is slow, the database is one of the first places he looks, and often where the biggest wins are.",
+      "approach": [
+        "Schema follows access patterns",
+        "EXPLAIN before indexing",
+        "Migrations in the pipeline",
+        "Cache only what’s hot"
       ],
       "proof": [
         [
-          "Refurbed",
-          "PostgreSQL behind the Go storefront APIs."
+          "Momos",
+          "He redesigned the database schemas and made queries about 60% faster."
         ],
         [
-          "Momos",
-          "Redesigned the database schemas, making queries about 60% faster."
+          "home24",
+          "Go and PostgreSQL services on Azure, with automated migrations and SQL tuning that cut API latency."
         ],
         [
           "AERQ",
           "PostgreSQL behind Go microservices for in-flight entertainment systems."
         ],
         [
-          "home24",
-          "Go and Postgres services on Azure with automated migrations; SQL tuning to cut API latency."
+          "Refurbed",
+          "PostgreSQL behind the Go storefront APIs."
         ]
       ],
+      "team": "Someone who finds and fixes the slow query before it becomes an incident.",
       "related": [
         "Redis",
         "MySQL",
@@ -540,22 +571,24 @@ window.SAHID = {
         "mysql",
         "mariadb"
       ],
-      "say": "Yes, MySQL was his main database for the first six years of his career, from client projects to a SaaS platform. The relational fundamentals are second nature, and he moves between MySQL and Postgres without friction.",
-      "can": [
-        "Relational modeling",
-        "Query tuning and indexing",
-        "Node.js and PHP integration"
+      "intro": "Yes. It was his main database for the first six years of his career.",
+      "say": "MySQL is where his relational instincts were formed: modeling, indexing, and keeping queries fast as data grows. That foundation is why he moves between MySQL and PostgreSQL without friction, and works comfortably in older codebases built on it.",
+      "approach": [
+        "Solid relational modeling",
+        "Indexes that match the queries",
+        "At home in legacy schemas"
       ],
       "proof": [
         [
           "Oceanize",
-          "MySQL behind Laravel and CakePHP client projects."
+          "MySQL behind Laravel and CakePHP projects for remote clients."
         ],
         [
           "JoomShaper",
-          "Node.js and MySQL backend for a SaaS platform."
+          "MySQL backing the Node.js services of a SaaS platform."
         ]
       ],
+      "team": "Strong relational fundamentals, whatever the database.",
       "related": [
         "PostgreSQL",
         "Node.js"
@@ -571,17 +604,18 @@ window.SAHID = {
         "mongodb",
         "mongoose"
       ],
-      "say": "He used MongoDB with Node.js early in his career for dashboards and mobile APIs, so he knows when a document store fits and, just as importantly, when it doesn’t.",
-      "can": [
-        "Document modeling",
-        "Node.js APIs on Mongo"
+      "say": "He used MongoDB with Node.js early in his career for dashboards and mobile APIs. That left him with a clear sense of when a document store fits, and when the data really wants to be relational.",
+      "approach": [
+        "Documents where they fit",
+        "Relational when they don’t"
       ],
       "proof": [
         [
           "Oceanize",
-          "Dashboards and mobile APIs with Node.js and MongoDB."
+          "Dashboards and mobile APIs built on Node.js and MongoDB."
         ]
       ],
+      "team": "Good judgment on picking the right database for the data.",
       "related": [
         "Node.js",
         "PostgreSQL"
@@ -594,18 +628,20 @@ window.SAHID = {
       "aliases": [
         "redis"
       ],
-      "say": "He uses Redis the way it should be used: as a cache in front of genuinely hot paths, combined with query tuning and profiling, not as a band-aid over a slow database.",
-      "can": [
-        "Caching hot paths",
-        "Cache invalidation",
-        "Latency reduction"
+      "intro": "Yes, mostly as a precise tool for latency.",
+      "say": "He uses Redis the way it should be used: as a cache in front of genuinely hot paths, chosen after profiling shows where the time goes, and paired with query tuning rather than hiding a slow database. That keeps caches small and invalidation manageable.",
+      "approach": [
+        "Profile first, cache second",
+        "Cache hot paths only",
+        "Plan invalidation up front"
       ],
       "proof": [
         [
           "home24",
-          "Cut API latency with Redis caching, SQL tuning and profiling of Go services."
+          "He cut API latency by combining Redis caching with SQL tuning and profiling of Go services."
         ]
       ],
+      "team": "Faster APIs without a fragile caching layer.",
       "related": [
         "PostgreSQL",
         "Go"
@@ -618,11 +654,12 @@ window.SAHID = {
       "aliases": [
         "kafka"
       ],
-      "say": "Yes, he has run Kafka in production. He thinks in events, consumers and failure modes rather than just topics, which is what matters once real traffic arrives.",
-      "can": [
-        "Event-driven design",
-        "Producers and consumers",
-        "Async processing"
+      "intro": "Yes, in production.",
+      "say": "He thinks in events, consumers and failure modes rather than just topics. That’s what matters once real traffic arrives: what happens when a consumer falls behind, a message arrives twice, or a downstream service is down.",
+      "approach": [
+        "Events as the contract",
+        "Consumers that tolerate retries",
+        "Async where it decouples"
       ],
       "proof": [
         [
@@ -630,6 +667,7 @@ window.SAHID = {
           "Event-driven flows on Kafka and RabbitMQ for in-flight entertainment systems."
         ]
       ],
+      "team": "Event-driven systems that stay reliable under load.",
       "related": [
         "RabbitMQ",
         "Microservices",
@@ -645,17 +683,18 @@ window.SAHID = {
         "rabbit",
         "amqp"
       ],
-      "say": "He has used RabbitMQ in production next to Kafka, so he can explain when you want a work queue and when you want a log.",
-      "can": [
-        "Work queues",
+      "say": "He has run RabbitMQ in production alongside Kafka, which gives him a practical sense of when you want a work queue and when you want an event log, and the experience to pick correctly.",
+      "approach": [
+        "Queue or log: pick deliberately",
         "Routing and retries"
       ],
       "proof": [
         [
           "AERQ",
-          "Event-driven flows with RabbitMQ and Kafka."
+          "Event-driven flows using RabbitMQ next to Kafka."
         ]
       ],
+      "team": "The right messaging tool for each job.",
       "related": [
         "Kafka",
         "Microservices"
@@ -669,10 +708,10 @@ window.SAHID = {
         "service bus",
         "servicebus"
       ],
-      "say": "He designed event-driven microservices on Azure Service Bus, focused on reliable async processing rather than fire-and-forget.",
-      "can": [
-        "Reliable async messaging",
-        "Event-driven services on Azure"
+      "say": "He designed event-driven microservices on Azure Service Bus with reliability in mind: messages that aren’t lost when a service restarts or slows down, and services that don’t need to know about each other.",
+      "approach": [
+        "Reliable async processing",
+        "Decoupled services"
       ],
       "proof": [
         [
@@ -680,6 +719,7 @@ window.SAHID = {
           "Event-driven microservices on Service Bus for reliable async processing."
         ]
       ],
+      "team": "Event-driven design that carries over to any cloud.",
       "related": [
         "Azure",
         "Kafka"
@@ -693,11 +733,12 @@ window.SAHID = {
         "sqs",
         "sns"
       ],
-      "say": "SQS and SNS are part of his AWS messaging toolkit, the AWS-native cousins of the queues he has run elsewhere.",
-      "can": [
+      "say": "SQS and SNS are part of his AWS toolkit: the AWS-native way to queue work and fan out events, built on the same ideas he has used with Kafka, RabbitMQ and Service Bus.",
+      "approach": [
         "Queues and fan-out on AWS"
       ],
       "proof": [],
+      "team": "Messaging experience that transfers across clouds.",
       "related": [
         "AWS",
         "Kafka"
@@ -718,28 +759,29 @@ window.SAHID = {
         "crd",
         "crds"
       ],
-      "say": "Yes, and deeper than most application engineers. He doesn’t just deploy to Kubernetes, he extends it: he has written custom controllers and a full operator, so he understands reconcile loops, CRDs and how the cluster actually makes decisions.",
-      "can": [
-        "Custom controllers and operators",
-        "CRD design",
-        "Autoscaling strategies",
-        "Helm packaging",
-        "Virtual test environments"
+      "intro": "Yes, and deeper than most application engineers.",
+      "say": "He doesn’t just deploy to Kubernetes, he extends it. Writing a custom controller and a full operator means he understands how the cluster actually makes decisions: reconcile loops, custom resources, and what happens when things fail halfway. That depth shows up in everyday work too: when a deployment misbehaves, he can work out why.",
+      "approach": [
+        "Automate with controllers",
+        "Design custom resources",
+        "Scale on the right signals",
+        "Own the deployment"
       ],
       "proof": [
+        [
+          "AERQ",
+          "He wrote a custom controller that set up test environments automatically, cutting setup time by 80%, and built a Kubernetes-based virtual test environment so engineers could test without physical hardware."
+        ],
         [
           "home24",
           "Go services deployed and run on Kubernetes."
         ],
         [
-          "AERQ",
-          "Custom controller that cut test environment setup by 80%; a K8s-based virtual test environment that replaced physical hardware."
-        ],
-        [
           "oss://hafen",
-          "An operator for LLM serving: queue-aware autoscaling, scale to zero, canary rollback."
+          "For fun: an operator that serves LLMs, with queue-aware autoscaling, scale to zero and automatic canary rollback."
         ]
       ],
+      "team": "An application engineer who’s fully at home in the cluster his code runs on.",
       "related": [
         "Helm",
         "Go",
@@ -756,18 +798,19 @@ window.SAHID = {
         "containers",
         "docker compose"
       ],
-      "say": "Containers are the default in everything he ships, from local developer setups to container-based CI/CD.",
-      "can": [
-        "Lean images",
-        "Local dev environments",
-        "Container-based CI/CD"
+      "say": "Containers are simply how he ships. He keeps images lean and builds reproducible, and he cares about the developer side too: a new engineer should get a working local environment in minutes, not days.",
+      "approach": [
+        "Reproducible builds",
+        "Fast local setup",
+        "Containers in CI/CD"
       ],
       "proof": [
         [
           "home24",
-          "Container-based CI/CD and CLI tools that set up local infrastructure automatically."
+          "Container-based CI/CD, plus CLI tools that set up local infrastructure automatically so developers could get a working environment fast."
         ]
       ],
+      "team": "Smoother onboarding and fewer works-on-my-machine bugs.",
       "related": [
         "Kubernetes",
         "CI/CD"
@@ -782,17 +825,18 @@ window.SAHID = {
         "helm chart",
         "helm charts"
       ],
-      "say": "He packages software for other people to install with Helm, which means thinking about sane defaults and values that don’t surprise anyone.",
-      "can": [
-        "Chart design",
-        "Release packaging"
+      "say": "He packages software for other people to install, which is a different skill from writing a chart for yourself: sane defaults, values that don’t surprise anyone, and a one-command install.",
+      "approach": [
+        "Sane defaults",
+        "One-command installs"
       ],
       "proof": [
         [
           "oss://hafen",
-          "Installs with a single helm install, published on Artifact Hub."
+          "Installs with a single helm install and is published on Artifact Hub."
         ]
       ],
+      "team": "Deployments other teams can actually reuse.",
       "related": [
         "Kubernetes",
         "ArgoCD"
@@ -807,11 +851,13 @@ window.SAHID = {
         "argocd",
         "gitops"
       ],
-      "say": "ArgoCD is how he likes Kubernetes delivery to work: Git as the source of truth, with the cluster reconciling to it.",
-      "can": [
-        "GitOps delivery"
+      "say": "ArgoCD is how he likes Kubernetes delivery to work: Git as the source of truth, with the cluster reconciling to it, so every change is reviewable and easy to roll back.",
+      "approach": [
+        "Git as the source of truth",
+        "Reviewable deploys"
       ],
       "proof": [],
+      "team": "Calm, auditable deployments.",
       "related": [
         "Kubernetes",
         "Helm"
@@ -827,22 +873,24 @@ window.SAHID = {
         "infrastructure as code",
         "opentofu"
       ],
-      "say": "He manages infrastructure as code across real environments, not just a sandbox. That means modules, state and promotion between stages are all things he has dealt with.",
-      "can": [
-        "Multi-environment IaC",
-        "Azure resources",
-        "Repeatable environments"
+      "intro": "Yes, across real multi-environment setups.",
+      "say": "He manages infrastructure as code across real environments, not just a sandbox. That means handling the parts that make Terraform hard: modules that stay reusable, state that stays safe, and promotion from dev to staging without surprises.",
+      "approach": [
+        "Everything as code",
+        "The same setup in every environment",
+        "Small, reviewable changes"
       ],
       "proof": [
         [
           "home24",
-          "Managed Azure infrastructure with Terraform across dev, UAT and staging."
+          "He managed Azure infrastructure with Terraform across dev, UAT and staging, with database migrations automated in the pipeline."
         ],
         [
           "AERQ",
           "Cloud infrastructure for the in-flight platform managed as code with Terraform."
         ]
       ],
+      "team": "Infrastructure changes that go through review like any other code.",
       "related": [
         "Azure",
         "Kubernetes"
@@ -864,12 +912,12 @@ window.SAHID = {
         "api gateway",
         "serverless"
       ],
-      "say": "He has used AWS since 2018, both the classic EC2-and-RDS way and serverless. He also pays attention to the bill, which is how one of his projects ended up 25% cheaper to run.",
-      "can": [
-        "Lambda and serverless",
-        "EC2, RDS and S3",
-        "Cost optimization",
-        "CI/CD into AWS"
+      "intro": "Yes, since 2018, both the classic way and serverless.",
+      "say": "He has used AWS both ways: EC2, RDS and S3 behind a CI/CD pipeline, and serverless with Lambda. He pays attention to the bill as well as the architecture, which is how one of his projects ended up 25% cheaper to run.",
+      "approach": [
+        "Serverless where it pays off",
+        "Cost as a design input",
+        "Automated delivery to AWS"
       ],
       "proof": [
         [
@@ -881,6 +929,7 @@ window.SAHID = {
           "Jenkins CI/CD to EC2, RDS and S3 for staging and production."
         ]
       ],
+      "team": "Cloud architecture that keeps an eye on cost.",
       "related": [
         "Node.js",
         "Terraform",
@@ -896,23 +945,24 @@ window.SAHID = {
         "azure",
         "microsoft azure"
       ],
-      "say": "He has built and run production systems on Azure at two companies, end to end: services, messaging, infrastructure as code and monitoring.",
-      "can": [
-        "Go services on Azure",
-        "Service Bus messaging",
-        "Terraform-managed environments",
-        "Log Analytics"
+      "intro": "Yes, at two companies, end to end.",
+      "say": "He has built and run production systems on Azure across the full picture: services, messaging, infrastructure as code and monitoring. That breadth means he can take a new service live on Azure himself.",
+      "approach": [
+        "Infrastructure as code",
+        "Managed messaging",
+        "Observability built in"
       ],
       "proof": [
         [
           "home24",
-          "Platform on Azure with Service Bus, Terraform and automated migrations."
+          "A platform on Azure with Service Bus, Terraform-managed environments, automated migrations and Log Analytics."
         ],
         [
           "AERQ",
           "Services and environments for the in-flight platform running on Azure."
         ]
       ],
+      "team": "Can take a service from idea to running on Azure.",
       "related": [
         "Terraform",
         "Azure Service Bus",
@@ -934,27 +984,28 @@ window.SAHID = {
         "github actions",
         "gitlab ci"
       ],
-      "say": "He treats the pipeline as a product. Faster, safer deploys add up across a whole team, and he has the numbers to show for it.",
-      "can": [
-        "Pipeline speed-ups",
-        "Automated DB migrations",
-        "Container-based builds",
-        "Jenkins and GitHub Actions"
+      "intro": "Yes, and he treats the pipeline as a product.",
+      "say": "Slow or flaky pipelines tax every engineer on a team, every day. He invests in them accordingly: faster builds, automated migrations, and deploys that are boring in the best way. The results are measurable.",
+      "approach": [
+        "Fast feedback",
+        "Boring, repeatable deploys",
+        "Automate the risky steps"
       ],
       "proof": [
         [
           "AERQ",
-          "Made deployments 40% faster by optimizing CI/CD pipelines."
+          "He optimized the CI/CD pipelines and made deployments 40% faster."
         ],
         [
           "home24",
-          "Container-based CI/CD with automated database migrations."
+          "Container-based CI/CD with database migrations automated in the pipeline."
         ],
         [
           "JoomShaper",
-          "Set up Jenkins to AWS for staging and production."
+          "He set up Jenkins CI/CD to AWS for staging and production."
         ]
       ],
+      "team": "A team that ships more often, with less stress.",
       "related": [
         "Docker",
         "Kubernetes"
@@ -972,22 +1023,22 @@ window.SAHID = {
         "metrics",
         "dashboards"
       ],
-      "say": "He sets up observability so production stops being a black box: metrics that answer real questions, and dashboards people actually look at.",
-      "can": [
-        "Metrics instrumentation",
-        "Grafana dashboards",
-        "Production visibility"
+      "say": "He sets up observability so production stops being a black box: metrics that answer real questions, and dashboards people actually open during an incident.",
+      "approach": [
+        "Measure what matters",
+        "Dashboards for incidents, not decoration"
       ],
       "proof": [
         [
           "AERQ",
-          "Added Prometheus and Grafana for clear visibility into production."
+          "He added Prometheus and Grafana for clear visibility into production."
         ],
         [
           "oss://hafen",
-          "Ships Prometheus metrics and a Grafana dashboard in its chart."
+          "Ships Prometheus metrics and a ready-made Grafana dashboard with its Helm chart."
         ]
       ],
+      "team": "Problems spotted on a dashboard, not in a user complaint.",
       "related": [
         "OpenTelemetry & ELK",
         "Kubernetes"
@@ -1007,12 +1058,18 @@ window.SAHID = {
         "logging",
         "log analytics"
       ],
-      "say": "Beyond metrics, he works with tracing through OpenTelemetry and logs through ELK and Azure Log Analytics, so he can follow a request across services.",
-      "can": [
-        "Distributed tracing",
-        "Centralized logging"
+      "say": "Beyond metrics, he works with tracing through OpenTelemetry and logs through ELK and Azure Log Analytics, so a single request can be followed across services when something goes wrong.",
+      "approach": [
+        "Trace across services",
+        "Logs you can search"
       ],
-      "proof": [],
+      "proof": [
+        [
+          "home24",
+          "Azure Log Analytics for the platform’s services."
+        ]
+      ],
+      "team": "Faster debugging in distributed systems.",
       "related": [
         "Prometheus & Grafana",
         "Microservices"
@@ -1035,23 +1092,24 @@ window.SAHID = {
         "model serving",
         "inference"
       ],
-      "say": "He works on both sides of AI: building features and workflows on top of LLM APIs, and running the infrastructure that serves open models. Few engineers have done both.",
-      "can": [
-        "LLM API integration",
-        "Agent workflows",
-        "Model serving on Kubernetes",
-        "MCP tools"
+      "intro": "Yes, from both sides: using models and serving them.",
+      "say": "Most engineers working with AI either build on top of an API or run the infrastructure. He has done both: building workflows on LLM APIs, bringing AI tools into a team’s daily work and, on weekends, writing the Kubernetes operator that serves open models.",
+      "approach": [
+        "Practical over hype",
+        "Agents in real workflows",
+        "Self-hosted models when it makes sense"
       ],
       "proof": [
         [
           "Refurbed",
-          "Brought Claude Code and Codex into the team’s daily workflow."
+          "He brought Claude Code and Codex into the team’s daily workflow."
         ],
         [
           "oss://hafen",
-          "Kubernetes operator for serving open LLMs with vLLM."
+          "For fun: a Kubernetes operator for serving open LLMs with vLLM, scaling on queue depth and down to zero when idle."
         ]
       ],
+      "team": "Someone who can help a team adopt AI where it genuinely helps.",
       "related": [
         "MCP",
         "Kubernetes",
@@ -1066,17 +1124,18 @@ window.SAHID = {
         "mcp",
         "model context protocol"
       ],
-      "say": "He uses MCP to connect tools to agent workflows, and yes, this whole page is an MCP server in costume.",
-      "can": [
-        "Tool servers for agents",
-        "Agent workflow wiring"
+      "say": "He uses MCP to connect tools to agent workflows. And yes, this whole page is a small MCP server in costume: his skills, exposed as tools an agent can call.",
+      "approach": [
+        "Tools for agents",
+        "Small, focused servers"
       ],
       "proof": [
         [
           "this page",
-          "Skills exposed as tools that an agent can call."
+          "Skills exposed as tools, with answers drawn from a structured skill graph."
         ]
       ],
+      "team": "Hands-on with how agents actually connect to systems.",
       "related": [
         "LLM APIs",
         "AI coding agents"
@@ -1097,18 +1156,20 @@ window.SAHID = {
         "agentic",
         "vibe coding"
       ],
-      "say": "He doesn’t just use coding agents himself, he brought them into his team’s daily workflow, which means figuring out where they help, where they don’t, and how to review what they write.",
-      "can": [
-        "Team adoption of AI tools",
-        "Agent-assisted development",
-        "Reviewing AI-written code"
+      "intro": "Yes, and he brought them to his team.",
+      "say": "Using a coding agent yourself is easy. Getting a whole team to benefit is harder: knowing where agents help, where they don’t, and how to review what they write. He led that adoption, which says as much about his engineering judgment as about the tools.",
+      "approach": [
+        "Agents for the repetitive parts",
+        "Review everything",
+        "Share what works"
       ],
       "proof": [
         [
           "Refurbed",
-          "Brought Claude Code and Codex into the team’s daily workflow."
+          "He brought Claude Code and Codex into the team’s daily workflow."
         ]
       ],
+      "team": "A team that gets faster with AI without lowering the bar.",
       "related": [
         "LLM APIs",
         "MCP"
@@ -1129,18 +1190,23 @@ window.SAHID = {
         "integration tests",
         "tdd"
       ],
-      "say": "He tests at the level that catches real bugs: unit tests for logic, integration tests where services meet. Jest on the frontend, Go’s testing package on the backend.",
-      "can": [
-        "Unit tests",
-        "Integration tests",
-        "Jest and go test"
+      "say": "He tests at the level that catches real bugs: unit tests for logic, integration tests where services meet. On his own projects he goes further: strictgen is backed by a conformance suite and a differential fuzzer.",
+      "approach": [
+        "Test where bugs hide",
+        "Integration tests at the boundaries",
+        "Automated in CI"
       ],
       "proof": [
         [
           "oss://strictgen",
-          "Backed by a conformance suite and a differential fuzzer."
+          "A conformance suite and a differential fuzzer that check three languages agree."
+        ],
+        [
+          "GitHub",
+          "Go services tested with race detection and coverage reports."
         ]
       ],
+      "team": "Code that’s safe to change.",
       "related": [
         "Go",
         "CI/CD"
@@ -1158,10 +1224,10 @@ window.SAHID = {
         "wordpress",
         "symfony"
       ],
-      "say": "PHP is where he cut his teeth: Laravel and CakePHP for clients, then product features that moved real revenue. Today he reaches for Go, but he can still read and fix a PHP codebase.",
-      "can": [
-        "Laravel and CakePHP",
-        "Product features"
+      "say": "PHP is where he learned to ship for real customers: Laravel and CakePHP for clients, then product features that moved revenue. Today he reaches for Go and Node.js, but he can still read, fix and modernize a PHP codebase.",
+      "approach": [
+        "Ship for real users",
+        "Modernize gradually"
       ],
       "proof": [
         [
@@ -1173,13 +1239,14 @@ window.SAHID = {
           "PHP and React features that helped grow sales by 35%."
         ]
       ],
+      "team": "Comfortable with legacy code, and with moving on from it.",
       "related": [
         "Go",
         "MySQL"
       ]
     }
   ],
-  "unknown": [
+  unknown: [
     {
       "name": "Rust",
       "aliases": [
@@ -1280,22 +1347,51 @@ window.SAHID = {
 
 // Answer for "What is he best at?"
 window.SAHID.bestAt = {
-  receipt: 'found · Go backends · distributed systems · end-to-end delivery',
-  intro: 'His real strength is backend engineering: designing Go services and APIs, connecting them into reliable distributed systems, and taking them all the way to production.',
-  card: {
-    name: 'Backend systems, end to end',
-    level: 'Core strength',
-    badge: 'Core strength · 10+ years',
-    say: 'Sahid is at his best designing the backend a product runs on. He builds clean APIs in Go and Node.js, models the data in PostgreSQL, and connects services with events and queues so they stay reliable under real traffic. He profiles and tunes until latency drops, and he’s at home in Kubernetes and the cloud too, so he can take a service all the way to production himself. When a feature needs a UI, he can build that part as well.',
-    can: ['API design in Go and Node.js', 'Event-driven microservices', 'Data modeling and query performance', 'Messaging with Kafka, RabbitMQ and Service Bus', 'Latency and cost optimization', 'Kubernetes controllers and cloud delivery'],
-    proof: [
-      ['Refurbed', 'Go REST APIs for the core storefront; led the refactor of search and category APIs into shared Go packages, about 30% less code.'],
-      ['home24', 'Event-driven Go microservices on Azure Service Bus with PostgreSQL; designed a multi-portal platform with its own auth and role-based access per portal.'],
-      ['AERQ', 'Go microservices for in-flight entertainment systems, plus a custom Kubernetes controller that cut test environment setup by 80%.'],
-      ['Momos', 'Node.js services on AWS Lambda and PostgreSQL with scheduled data imports, cutting operating costs by 25%; a schema redesign made queries about 60% faster.'],
-      ['oss://hafen', 'For fun: a Kubernetes operator that serves open LLMs, from design to Helm chart to docs.'],
-      ['oss://strictgen', 'For fun: one JSON Schema in, Rust, Go and TypeScript decoders out that agree on every input.']
+  "receipt": "found · Go backends · distributed systems · end-to-end delivery",
+  "intro": "His real strength is backend engineering: designing Go services and APIs, connecting them into reliable distributed systems, and taking them all the way to production.",
+  "card": {
+    "name": "Backend systems, end to end",
+    "level": "Core strength",
+    "badge": "Core strength · 10+ years",
+    "say": "Sahid is at his best designing the backend a product runs on. He builds clean APIs in Go and Node.js, models the data in PostgreSQL, and connects services with events and queues so they stay reliable under real traffic. He profiles and tunes until latency drops, and he’s at home in Kubernetes and the cloud too, so he can take a service all the way to production himself. When a feature needs a UI, he can build that part as well.",
+    "proof": [
+      [
+        "Refurbed",
+        "Go REST APIs for the core storefront; led the refactor of search and category APIs into shared Go packages, about 30% less code."
+      ],
+      [
+        "home24",
+        "Event-driven Go microservices on Azure Service Bus with PostgreSQL; designed a multi-portal platform with its own auth and role-based access per portal."
+      ],
+      [
+        "AERQ",
+        "Go microservices for in-flight entertainment systems, plus a custom Kubernetes controller that cut test environment setup by 80%."
+      ],
+      [
+        "Momos",
+        "Node.js services on AWS Lambda and PostgreSQL with scheduled data imports, cutting operating costs by 25%; a schema redesign made queries about 60% faster."
+      ],
+      [
+        "oss://hafen",
+        "For fun: a Kubernetes operator that serves open LLMs, from design to Helm chart to docs."
+      ],
+      [
+        "oss://strictgen",
+        "For fun: one JSON Schema in, Rust, Go and TypeScript decoders out that agree on every input."
+      ]
     ],
-    related: ['Go', 'Microservices', 'PostgreSQL']
+    "related": [
+      "Go",
+      "Microservices",
+      "PostgreSQL"
+    ],
+    "approach": [
+      "APIs designed for the people calling them",
+      "Events over tight coupling",
+      "Measure, then optimize",
+      "Cost and latency as design inputs",
+      "Own it all the way to production"
+    ],
+    "team": "Someone who can own a backend service from design to production, and build the UI for it when needed."
   }
 };
